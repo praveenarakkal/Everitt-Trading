@@ -285,7 +285,7 @@ try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash&&!
     "email": "sales@everitt.in",
     "telephone": "+919986734348"
    },
-   "knowsAbout": ["Black tea", "Coffee", "Green cardamom", "Black cardamom", "Black pepper", "Tender coconut water", "Flavoured water", "Silver jewellery", "Fashion jewellery", "Cotton bed linen", "Cotton towels"],
+   "knowsAbout": ["Black tea", "Coffee", "Green cardamom", "Black cardamom", "Black pepper", "Cloves", "Tender coconut water", "Flavoured water", "Silver jewellery", "Fashion jewellery", "Cotton bed linen", "Cotton towels"],
    "address": {
     "@type": "PostalAddress",
     "streetAddress": "F 704 Salarpuria Sattva Melody, Mysore Road, Nayandahalli",
@@ -325,7 +325,7 @@ try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash&&!
     <div class="drop">
      <button class="drop-btn" type="button" aria-expanded="false" aria-controls="products-menu">Products</button>
      <div class="drop-panel" id="products-menu">
-      <div><p>Tea, coffee &amp; spices</p><a href="tea.html">Black tea</a><a href="coffee.html">Coffee</a><a href="cardamom.html">Green cardamom</a><a href="black-cardamom.html">Black cardamom</a><a href="black-pepper.html">Black pepper</a></div>
+      <div><p>Tea, coffee &amp; spices</p><a href="tea.html">Black tea</a><a href="coffee.html">Coffee</a><a href="cardamom.html">Green cardamom</a><a href="black-cardamom.html">Black cardamom</a><a href="black-pepper.html">Black pepper</a><a href="cloves.html">Cloves</a></div>
       <div><p>Jewellery</p><a href="jewellery.html#silver">Silver jewellery</a><a href="jewellery.html#fashion">Fashion jewellery</a></div>
       <div><p>Textiles</p><a href="textiles.html#bed">Cotton bed linen</a><a href="textiles.html#towels">Cotton towels</a></div>
       <div><p>Beverages</p><a href="coconut-water.html">Tender coconut water</a><a href="flavoured-water.html">Flavoured water</a></div>
@@ -369,13 +369,14 @@ e.style.setProperty('--bx',(innerWidth/2-r.left-r.width*k/2)+'px');e.style.setPr
   </div>
   <div class="panel" role="tabpanel" id="tea-coffee-spices" aria-labelledby="t-tea-coffee-spices">
    <h3 class="serif">Tea, Coffee &amp; Spices</h3>
-   <p>Teas, coffees, cardamom and black pepper for wholesale and export.</p>
-   <div class="cards">
+   <p>Teas, coffees, cardamom, black pepper and cloves for wholesale and export.</p>
+   <div class="cards six">
      <a class="card" href="tea.html"><div class="ph pack"><img src="pack-tea.jpg" width="264" height="352" alt=""></div><div><b>Black tea</b><small>Arakkal Estate, 250&nbsp;g</small><span class="arrow">View tea</span></div></a>
      <a class="card" href="coffee.html"><div class="ph pack"><img src="pack-coffee.jpg" width="264" height="352" alt=""></div><div><b>Coffee</b><small>Arakkal Estate Arabica &amp; Robusta, 500&nbsp;g</small><span class="arrow">View coffee</span></div></a>
      <a class="card" href="cardamom.html"><div class="ph pack"><img src="pack-green.jpg" width="264" height="352" alt=""></div><div><b>Green cardamom</b><small>Arakkal Estate, 100&nbsp;g</small><span class="arrow">View cardamom</span></div></a>
      <a class="card" href="black-cardamom.html"><div class="ph pack"><img src="pack-black.jpg" width="264" height="352" alt=""></div><div><b>Black cardamom</b><small>Arakkal Estate, 100&nbsp;g</small><span class="arrow">View cardamom</span></div></a>
      <a class="card" href="black-pepper.html"><div class="ph pack"><img src="pack-pepper.jpg" width="264" height="352" alt=""></div><div><b>Black pepper</b><small>Arakkal Estate, 100&nbsp;g</small><span class="arrow">View pepper</span></div></a>
+     <a class="card" href="cloves.html"><div class="ph pack"><img src="pack-cloves.jpg" width="264" height="352" alt=""></div><div><b>Cloves</b><small>Arakkal Estate, 100&nbsp;g</small><span class="arrow">View cloves</span></div></a>
    </div>
   </div>
   <div class="panel" role="tabpanel" id="beverages" aria-labelledby="t-beverages">
@@ -475,7 +476,7 @@ e.style.setProperty('--bx',(innerWidth/2-r.left-r.width*k/2)+'px');e.style.setPr
    <div class="field">
     <label class="f" for="q-product">Products of interest</label>
     <ul class="picked" id="q-picked" aria-label="Products in your enquiry" hidden></ul>
-    <div class="pick"><select id="q-product" name="product"><option value="">General enquiry</option><optgroup label="Tea, coffee &amp; spices"><option data-key="tea">Black tea</option><option data-key="coffee">Coffee</option><option data-key="green-cardamom">Green cardamom</option><option data-key="black-cardamom">Black cardamom</option><option data-key="black-pepper">Black pepper</option></optgroup><optgroup label="Beverages"><option data-key="coconut-water">Tender coconut water</option><option data-key="flavoured-water">Flavoured water</option></optgroup><optgroup label="Jewellery"><option data-key="silver">Silver jewellery</option><option data-key="fashion">Fashion jewellery</option></optgroup><optgroup label="Textiles"><option data-key="bed-linen">Cotton bed linen</option><option data-key="towels">Cotton towels</option></optgroup></select><button type="button" id="q-add" disabled>Add another</button></div>
+    <div class="pick"><select id="q-product" name="product"><option value="">General enquiry</option><optgroup label="Tea, coffee &amp; spices"><option data-key="tea">Black tea</option><option data-key="coffee">Coffee</option><option data-key="green-cardamom">Green cardamom</option><option data-key="black-cardamom">Black cardamom</option><option data-key="black-pepper">Black pepper</option><option data-key="cloves">Cloves</option></optgroup><optgroup label="Beverages"><option data-key="coconut-water">Tender coconut water</option><option data-key="flavoured-water">Flavoured water</option></optgroup><optgroup label="Jewellery"><option data-key="silver">Silver jewellery</option><option data-key="fashion">Fashion jewellery</option></optgroup><optgroup label="Textiles"><option data-key="bed-linen">Cotton bed linen</option><option data-key="towels">Cotton towels</option></optgroup></select><button type="button" id="q-add" disabled>Add another</button></div>
    </div>
    <div class="field"><label class="f" for="q-message">Your requirement</label><textarea id="q-message" name="message" required maxlength="1200" placeholder="Quantity, sizes, packing, delivery date&hellip;" aria-describedby="q-message-err"></textarea><p class="err" id="q-message-err"></p></div>
    <fieldset class="choice">

@@ -238,3 +238,6 @@ h1,h2,h3{text-wrap:balance}
 .hero-btns .pill-btn{text-shadow:none}
 .hero.dim::after{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.1) 22%,rgba(0,0,0,.7) 46%,rgba(0,0,0,.92) 100%)}
 @media(min-width:1081px){ul.cards+ul.cards.two{grid-template-columns:repeat(3,1fr)}}
+
+/* six spice packs on one row on computers */
+@media(min-width:1100px){.cards.six{grid-template-columns:repeat(6,1fr);gap:14px}}
