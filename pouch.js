@@ -1,9 +1,9 @@
 // Rotating 3D pouch shared by the product pages. Labels are the pack artwork in /labels.
 import * as THREE from 'three';
-const BG={green:'#12382a',black:'#171514',pepper:'#1f2a31',cloves:'#3b1d2a',arabica:'#dcc4a0',robusta:'#47150f',tea:'#14324b'};
+const BG={green:'#12382a',black:'#171514',pepper:'#1f2a31',cloves:'#3b1d2a',nutmeg:'#4a2c1a',cinnamon:'#5a2416',arabica:'#dcc4a0',robusta:'#47150f',tea:'#14324b'};
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
 async function face(key,side){
- const label=await load('labels/'+key+'-'+side+'.jpg?v=us');
+ const label=await load('labels/'+key+'-'+side+'.jpg?v=us2');
  const W=1400,H=Math.round(W*label.height/label.width),c=document.createElement('canvas');c.width=W;c.height=H;
  const g=c.getContext('2d');g.imageSmoothingQuality='high';
  g.drawImage(label,0,0,W,H);
@@ -55,7 +55,7 @@ if(wrap){
  let st;try{st=stage(cv);}catch(e){}
  if(!st){ // no 3D support: show the flat label
   const i=new Image();i.alt=cv.getAttribute('aria-label');i.style.cssText='height:100%;width:auto;margin:auto;border-radius:8px';cv.replaceWith(i);
-  let k=first,s='front';const show=()=>{i.src='labels/'+k+'-'+s+'.jpg?v=us';};show();
+  let k=first,s='front';const show=()=>{i.src='labels/'+k+'-'+s+'.jpg?v=us2';};show();
   document.querySelectorAll('.colours button').forEach(b=>b.addEventListener('click',()=>{k=b.dataset.c;show();}));
   document.querySelectorAll('.turn button[data-y]').forEach(b=>b.addEventListener('click',()=>{s=+b.dataset.y>0?'back':'front';show();}));
  }else{
