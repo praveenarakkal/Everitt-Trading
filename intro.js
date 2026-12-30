@@ -14,9 +14,23 @@
  var dpr=Math.min(window.devicePixelRatio||1,innerWidth<900?3:2),up=function(n,max){return Math.min(max,Math.ceil(n/160)*160);},
   size='?w='+up(hero.offsetWidth*dpr,3840)+'&h='+up(hero.offsetHeight*dpr,2400),at=-1,off=false,timer,
   shape=innerWidth/innerHeight<=.8?'-tall':'-wide',
-  /* coffee, jewellery and the ship are our own copies, cropped for wide and upright screens (the ship is turned upright on phones) */
-  list=['coffee','jewellery','1728614669329-29e10a0698ea','ship'].map(function(id){
-   return /^\d/.test(id)?'https://images.unsplash.com/photo-'+id+size+'&q=60&auto=format&fit=crop':'video/'+id+shape+'.jpg';}),els=[];
+  /* coffee, jewellery and the ship are our own copies, cropped for wide and upright screens (the ship is turned upright on phones);
+     the others give the point to keep in view: across,down on wide screens, then across,down on upright ones */
+  list=[
+   ['coffee'],
+   ['1689157582456-2e17233e97f4',.6,.5,.75,.5],   /* cinnamon */
+   ['1653227907877-e097195908fb',.5,.5,.35,.5],   /* jhumkas */
+   ['1789073530017-88fec8134aca',.5,.5,.5,.5],    /* nutmeg */
+   ['1728614669329-29e10a0698ea'],                /* bed linen */
+   ['jewellery'],
+   ['1669171975811-d16da87ecd20',.6,.4,.65,.4],   /* clove buds */
+   ['1744822220368-c380740bfc7f',.5,.6,.5,.6],    /* emerald-green crystal necklace */
+   ['1667327859487-4bd38c929a73',.5,.5,.5,.5],    /* sparkling berry water */
+   ['1771626966023-4a45987bac2b',.6,.5,.65,.5],   /* stone-set ring */
+   ['ship']
+  ].map(function(p){
+   var id=p[0],k=shape==='-tall'?3:1;
+   return /^\d/.test(id)?'https://images.unsplash.com/photo-'+id+size+'&q=60&auto=format&fit=crop'+(p[k]?'&crop=focalpoint&fp-x='+p[k]+'&fp-y='+p[k+1]:''):'video/'+id+shape+'.jpg';}),els=[];
  /* each picture is fetched only when it is nearly its turn; -1 is the tea hills film underneath */
  function get(i,done){
   if(els[i])return done&&done();
