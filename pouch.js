@@ -3,14 +3,14 @@ import * as THREE from 'three';
 const BG={green:'#12382a',black:'#171514',pepper:'#1f2a31',cloves:'#3b1d2a',arabica:'#dcc4a0',robusta:'#47150f',tea:'#14324b'};
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
 async function face(key,side){
- const label=await load('labels/'+key+'-'+side+'.jpg');
- const W=1400,H=Math.round(W*1.7),c=document.createElement('canvas');c.width=W;c.height=H;
+ const label=await load('labels/'+key+'-'+side+'.jpg?v=us');
+ const W=1400,H=Math.round(W*label.height/label.width),c=document.createElement('canvas');c.width=W;c.height=H;
  const g=c.getContext('2d');g.imageSmoothingQuality='high';
- g.fillStyle=BG[key];g.fillRect(0,0,W,H);g.drawImage(label,0,H-W*1.5-W*.02,W,W*1.5);
+ g.drawImage(label,0,0,W,H);
  // crimped top seal and zip
  const light=key==='arabica'?'rgba(90,60,30,.16)':'rgba(255,255,255,.07)';
- g.fillStyle=light;for(let x=0;x<W;x+=12)g.fillRect(x,0,4,W*.08);g.fillRect(0,W*.08,W,4);
- g.fillRect(W*.04,W*.145,W*.92,10);g.fillStyle='rgba(0,0,0,.22)';g.fillRect(W*.04,W*.145+11,W*.92,5);
+ g.fillStyle=light;for(let x=0;x<W;x+=12)g.fillRect(x,0,4,H*.047);g.fillRect(0,H*.047,W,4);
+ g.fillRect(W*.04,H*.085,W*.92,10);g.fillStyle='rgba(0,0,0,.22)';g.fillRect(W*.04,H*.085+11,W*.92,5);
  return c;
 }
 export function pouchMesh(PW,PH,D){
@@ -48,14 +48,14 @@ export function shadow(PH){
  const s=new THREE.Mesh(new THREE.PlaneGeometry(5.8,3.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
  s.rotation.x=-Math.PI/2;s.position.y=-PH/2-.01;return s;
 }
-export const SHAPE={coffee:[3.45,5.85,1.9],cardamom:[3.4,5.78,1.45]};
+export const SHAPE={tea:[3.83,5.5,1.75],coffee:[4.11,5.45,1.9],cardamom:[3.47,5.78,1.45]};
 const wrap=document.getElementById('scene');
 if(wrap){
  const cv=document.getElementById('pouch3d'),first=wrap.dataset.pack,dim=SHAPE[wrap.dataset.shape];
  let st;try{st=stage(cv);}catch(e){}
  if(!st){ // no 3D support: show the flat label
   const i=new Image();i.alt=cv.getAttribute('aria-label');i.style.cssText='height:100%;width:auto;margin:auto;border-radius:8px';cv.replaceWith(i);
-  let k=first,s='front';const show=()=>{i.src='labels/'+k+'-'+s+'.jpg';};show();
+  let k=first,s='front';const show=()=>{i.src='labels/'+k+'-'+s+'.jpg?v=us';};show();
   document.querySelectorAll('.colours button').forEach(b=>b.addEventListener('click',()=>{k=b.dataset.c;show();}));
   document.querySelectorAll('.turn button[data-y]').forEach(b=>b.addEventListener('click',()=>{s=+b.dataset.y>0?'back':'front';show();}));
  }else{
